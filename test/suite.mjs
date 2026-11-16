@@ -10,6 +10,9 @@ const PAPER = process.env.MSD_TEST_PAPER ?? 'paper-26.1.2.jar'
 const physics = !/26\.3/.test(PAPER) // 26.3 behind ViaVersion kicks bots that move; there they stand where /tp puts them
 const sibling = (repo, re) => { const d = path.join(process.env.HOME, 'Code/ExtantApe', repo, 'build/libs'); const f = readdirSync(d).filter(n => re.test(n)).sort(); if (!f.length) throw new Error('no ' + repo + ' jar in ' + d); return path.join(d, f.at(-1)) }
 const plugins = [jar('ViaVersion-5.12.2.jar'), jar('ViaBackwards-5.12.2.jar'), sibling('MobSquad', /^MobSquad-0\.7\.\d+\.jar$/), sibling('Mayor', /^Mayor-[\d.]+\.jar$/)]
+// MSD_TEST_EXTRA: more plugin jars, comma-separated, such as Multiverse-Core and Multiverse-Inventories, to check that
+// a match still returns inventories unchanged when another plugin swaps them between worlds.
+for (const extra of (process.env.MSD_TEST_EXTRA ?? '').split(',').filter(Boolean)) plugins.push(extra)
 
 // easy, not peaceful: peaceful removes hostile mobs, and the skeleton is a critter here (no monsters spawn either way)
 const dir = freshServer('showdown', { paper: jar(PAPER), plugins, props: { difficulty: 'easy' } })

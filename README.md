@@ -50,7 +50,7 @@ Put the jar in `plugins/` next to MobSquad's and start the server. The arena wor
 MSD_TEST_WORK=/empty/folder MSD_TEST_JARS=/folder/with/jars MSD_TEST_PORT=<free port> MSD_TEST_JAVA=/path/to/java25 node test/suite.mjs
 ```
 
-`MSD_TEST_JARS` holds `paper-26.1.2.jar`, `ViaVersion-5.12.2.jar` and `ViaBackwards-5.12.2.jar` (`MSD_TEST_PAPER` picks another Paper jar). It runs on 26.1.2 because Paper 26.3 kicks the 1.21.11 bots when they move, and a bot that can't move can't open a menu. The server starts with `-Dmobshowdown.test.sneak-tag=true`, which makes the scoreboard tag `mobshowdown-test-sneak` count as crouching. Without that flag the tag does nothing. MobSquad and Mayor come from their own builds next to this repo.
+`MSD_TEST_JARS` holds `paper-26.1.2.jar`, `ViaVersion-5.12.2.jar` and `ViaBackwards-5.12.2.jar` (`MSD_TEST_PAPER` picks another Paper jar). It runs on 26.1.2 because Paper 26.3 kicks the 1.21.11 bots when they move, and a bot that can't move can't open a menu. The server starts with `-Dmobshowdown.test.sneak-tag=true`, which makes the scoreboard tag `mobshowdown-test-sneak` count as crouching. Without that flag the tag does nothing. MobSquad and Mayor come from their own builds next to this repo. `MSD_TEST_EXTRA` adds more plugin jars, comma-separated: on 2026-11-16 the suite passed 42/42 on 26.1.2 with Multiverse-Core 5.8.2 and Multiverse-Inventories 5.3.6 added, so a match returns inventories unchanged when Multiverse-Inventories swaps them between worlds.
 
 ## Not affiliated
 
