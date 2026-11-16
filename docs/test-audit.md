@@ -28,3 +28,9 @@ What the plugin promises, from the README, the decisions and the brief, and what
 - Multiverse-Inventories and other world plugins: not on the test server. The arena keeps inventories untouched and the bot suite checks items, so the risk is a world plugin acting on the teleport. Check on a clone of the real server before going live.
 - Paper 26.2 and 26.3: the bots can't open menus on 26.3 (ViaVersion kicks moving 1.21.11 bots), so the suite runs on 26.1.2.
 - `/mobshowdown end` and `/mobshowdown reload` beyond the reload the suite uses: small admin paths; covered by reading.
+
+## 2026-11-16: cleanup (D226)
+
+- **Covered:** the harness records each server folder it creates and each Java process it starts. When the run ends (pass, fail, an uncaught error, Ctrl-C, SIGTERM or SIGHUP) it kills those processes and deletes those folders, and nothing else. A folder from an earlier run that's in the way stops the run; it isn't deleted. `KEEP_TEST_SERVERS=1` keeps the folders for debugging.
+- **Checked by hand:** on MobShowdown, a full run (42/42) and a run interrupted after 45 seconds both left the work folder empty, with no Java left and the test port closed. The other harnesses use the same code.
+- **Gap skipped:** the suite can't check its own leftovers, because cleanup runs as the process exits. A wrapper that checks after the suite exits would add more machinery than the check is worth here.
