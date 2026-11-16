@@ -1,0 +1,25 @@
+name: MobShowdown
+version: '${version}'
+main: com.extantape.mobshowdown.MobShowdownPlugin
+api-version: '26.1'
+description: "Friendly critter battles for MobSquad: a challenge both players accept, a standoff, then posses take turns in a private arena room. Gotta coax em all... Pokemob!"
+website: https://github.com/ExtantApe/MobShowdown
+dependencies:
+  server:
+    MobSquad:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    # Who may challenge whom follows Mayor's chat rules. Without Mayor, challenges stay off unless config says otherwise.
+    Mayor:
+      load: BEFORE
+      required: false
+      join-classpath: true
+# Commands are registered with Brigadier in code, so there is no commands section.
+permissions:
+  mobshowdown.challenge:
+    description: Challenge another player, and be challenged.
+    default: true
+  mobshowdown.admin:
+    description: See matches, end one, and reload the config.
+    default: op
