@@ -63,7 +63,7 @@ public final class Picker implements Listener {
             var meta = it.getItemMeta();
             meta.displayName(Component.text(f.name() + " · Lv " + f.level(), order >= 0 ? NamedTextColor.GOLD : NamedTextColor.WHITE).decoration(TextDecoration.ITALIC, false));
             meta.lore(List.of(Component.text("♥ " + (int) f.maxHealth() + "   hits for " + String.format("%.1f", f.damage()), NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
-                    Component.text(order >= 0 ? "Picked, fights #" + (order + 1) + ". Click to drop." : "Click to pick.", order >= 0 ? NamedTextColor.GREEN : NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)));
+                    Component.text(order >= 0 ? "Picked, fights #" + (order + 1) + ". Click to drop." : "Click to pick.", order >= 0 ? NamedTextColor.GREEN : NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
             meta.setEnchantmentGlintOverride(order >= 0);
             it.setItemMeta(meta);
             s.inv().setItem(i, it);
