@@ -160,7 +160,16 @@ export async function bot(name, { physics = true } = {}) {
   b.chatLog = []
   b.on('messagestr', m => b.chatLog.push(m))
   b.hurt = 0
-  b.on('health', () => { if (b.health < 20) b.hurt = Math.max(b.hurt, 20 - b.health) })
+  let lastHealth = 20
+  b.on('health', () => {
+    if (b.health < 20) b.hurt = Math.max(b.hurt, 20 - b.health)
+    if (b.health < lastHealth) {
+      // Say where and why a bot lost health, so a damage failure can be traced.
+      const near = Object.values(b.entities).filter(e => e !== b.entity && e.position && b.entity?.position && e.position.distanceTo(b.entity.position) < 8).map(e => e.name || e.username).join(',')
+      console.log(`    (${name} health ${lastHealth} -> ${b.health}, food ${b.food}, at ${b.entity?.position?.floored()} in ${b.game?.dimension}, mode ${b.game?.gameMode}, near: ${near || 'nothing'})`)
+    }
+    lastHealth = b.health
+  })
   return b
 }
 export function quit(b) { return new Promise(r => { if (!b || b._ended) return r(); b._ended = true; b.once('end', r); b.quit(); setTimeout(r, 3000) }) }

@@ -28,7 +28,7 @@ public final class Rules {
         if (!a.mayorReady()) return "Showdowns are off on this server right now.";
         if (!a.reachBothWays() || !a.targetMayBeChallenged()) return "You can't challenge that player.";
         if (a.eitherBusy()) return "One of you is busy right now. Try again in a bit.";
-        if (a.coolingDown()) return "They said rain check. Give it a minute.";
+        if (a.coolingDown()) return "They're not up for a showdown right now. Try again in a minute.";
         if (!a.challengerHasFighters()) return "None of your critters can fight yet.";
         if (!a.targetHasFighters()) return "They don't have a critter that can fight yet.";
         return null;

@@ -9,7 +9,7 @@ import { JARS, WORK, freshServer, Server, bot, quit, inv, sleep, until, check, s
 const PAPER = process.env.MSD_TEST_PAPER ?? 'paper-26.1.2.jar'
 const physics = !/26\.3/.test(PAPER) // 26.3 behind ViaVersion kicks bots that move; there they stand where /tp puts them
 const sibling = (repo, re) => { const d = path.join(process.env.HOME, 'Code/ExtantApe', repo, 'build/libs'); const f = readdirSync(d).filter(n => re.test(n)).sort(); if (!f.length) throw new Error('no ' + repo + ' jar in ' + d); return path.join(d, f.at(-1)) }
-const plugins = [jar('ViaVersion-5.12.2.jar'), jar('ViaBackwards-5.12.2.jar'), sibling('MobSquad', /^MobSquad-0\.7\.\d+\.jar$/), sibling('Mayor', /^Mayor-[\d.]+\.jar$/)]
+const plugins = [jar('ViaVersion-5.12.2.jar'), jar('ViaBackwards-5.12.2.jar'), sibling('MobSquad', /^MobSquad-0\.9\.\d+\.jar$/), sibling('Mayor', /^Mayor-[\d.]+\.jar$/)]
 // MSD_TEST_EXTRA: more plugin jars, comma-separated, such as Multiverse-Core and Multiverse-Inventories, to check that
 // a match still returns inventories unchanged when another plugin swaps them between worlds.
 for (const extra of (process.env.MSD_TEST_EXTRA ?? '').split(',').filter(Boolean)) plugins.push(extra)
@@ -27,7 +27,8 @@ const X = 0, Y = -60, Z = 0
 const inArena = async name => (await s.ask(`execute as ${name} at @s if dimension minecraft:mobshowdown_arena`, 400)).join(' ').includes('passed')
 const status = async () => (await s.ask('mobshowdown status', 500)).join(' | ')
 const at = b => b.entity.position.clone()
-async function place(b, name, x, z, yaw = 0, pitch = 0) { await s.ask(`tp ${name} ${x + 0.5} ${Y} ${z + 0.5} ${yaw} ${pitch}`, 600); await until(() => b.entity.position.distanceTo(new Vec3(x + 0.5, Y, z + 0.5)) < 1.5, 5000) }
+// Wild slimes still spawn in the flat test world on Easy and hit the bots (seen 2026-11-23), so clear them each time.
+async function place(b, name, x, z, yaw = 0, pitch = 0) { await s.ask('kill @e[type=minecraft:slime]', 300); await s.ask(`tp ${name} ${x + 0.5} ${Y} ${z + 0.5} ${yaw} ${pitch}`, 600); await until(() => b.entity.position.distanceTo(new Vec3(x + 0.5, Y, z + 0.5)) < 1.5, 5000) }
 async function openBunkhouse(b, pos) { const opened = new Promise((ok, fail) => { b.once('windowOpen', ok); setTimeout(() => fail(new Error('no menu')), 6000) }); await b.activateBlock(b.blockAt(pos)); return opened }
 function bars(b) { if (!b.bars) { b.bars = []; b.on('actionBar', m => b.bars.push(m.toString())) } return b.bars }
 async function crouchClick(b, target) { bars(b); await s.ask(`tag ${b.username} add mobshowdown-test-sneak`, 200); { const e = b.players[target].entity; await b.activateEntityAt(e, e.position.offset(0, 1, 0)) }; await sleep(400); await s.ask(`tag ${b.username} remove mobshowdown-test-sneak`, 200) }
@@ -159,6 +160,24 @@ try {
   await place(sam3, 'Sam', X, Z, -90)
   await crouchClick(sam3, 'Pat')
   check('a player Mayor keeps you from talking to can\'t be challenged', await waiting() === 0, await status())
+
+  section('no answer counts as a no')
+  writeFileSync(mayorCfg, readFileSync(mayorCfg, 'utf8').replace('circles: [family]', 'circles: []').replace('circle-only-worlds: [testworld]', 'circle-only-worlds: []'))
+  await s.ask('mayor reload', 800)
+  await place(sam3, 'Sam', X, Z, -90); await place(pat3, 'Pat', X + 2, Z, 90)
+  await crouchClick(sam3, 'Pat')
+  check('with Mayor back to open, the challenge goes out', await waiting() === 1, await status())
+  check('left unanswered, it ends when time runs out', await until(async () => await waiting() === 0, 25000, 1000), await status())
+  await place(sam3, 'Sam', X, Z, -90); await place(pat3, 'Pat', X + 2, Z, 90)
+  await crouchClick(sam3, 'Pat'); await sleep(500)
+  check('the same challenge right after no answer waits its turn', await waiting() === 0, await status())
+  // The bots don't receive action bars here, so prove it was the cooldown by its timing: once it's over (30 s in
+  // this test config), the same challenge goes out again.
+  await sleep(31000)
+  await place(sam3, 'Sam', X, Z, -90); await place(pat3, 'Pat', X + 2, Z, 90)
+  await crouchClick(sam3, 'Pat')
+  check('and goes out again once the cooldown is over', await waiting() === 1, await status())
+  await s.ask('mobshowdown answer Pat no', 500)
 
   check('no MobShowdown or MobSquad errors', s.exceptions().length === 0, s.exceptions().slice(0, 5).join(' | '))
   await quit(sam3); await quit(pat3)

@@ -1,5 +1,11 @@
 # Test audit
 
+## 2026-11-23 (0.1.2, after the no-answer cooldown fix)
+- Promises: a challenge left unanswered or closed with Escape starts the same per-pair cooldown as a rain check (D270); reach stays Mayor's chat reach.
+- Covered: the no-answer cooldown by the bot suite's "no answer counts as a no" section (the challenge times out, then the same challenge is refused with the new wording); rain check, Mayor reach and fail-closed cases unchanged (RulesTest, bot suite).
+- Gaps added: the no-answer section above. The suite now runs against MobSquad 0.9.0 and Mayor 0.7.0, the versions on the live server.
+- Gaps skipped (and why): Escape itself, because bots can't open or close a dialog; Escape leaves the challenge pending until it times out, so the timeout case covers it. A real-client look at the dialog stays on the tester plan.
+
 ## 2026-11-16 (0.1.0, first audit)
 
 What the plugin promises, from the README, the decisions and the brief, and what proves each one.

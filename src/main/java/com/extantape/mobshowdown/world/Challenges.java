@@ -144,6 +144,9 @@ public final class Challenges implements Listener {
     private void timedOut(UUID targetId) {
         Pending x = pending.remove(targetId);
         if (x == null) return;
+        // No answer (ignored, or closed with Escape) counts as a no: the same cooldown as a rain check, so nobody can
+        // send the same player a new challenge every half minute (2026-11-23 review).
+        rainChecks.put(x.challenger() + ">" + x.target(), System.currentTimeMillis() + matches.settings().rainCheckSeconds() * 1000L);
         Player target = Bukkit.getPlayer(targetId), me = Bukkit.getPlayer(x.challenger());
         if (target != null) target.closeDialog();
         if (me != null) me.sendActionBar(Component.text((target == null ? "They" : target.getName()) + " didn't answer this time.", NamedTextColor.GRAY));
