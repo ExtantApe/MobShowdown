@@ -16,12 +16,12 @@ class SettingsTest {
     }
 
     @Test
-    void theShippedConfigReadsCleanAndRequiresMayor() throws Exception {
+    void theShippedConfigReadsCleanAndRequiresPosse() throws Exception {
         YamlConfiguration c = YamlConfiguration.loadConfiguration(new InputStreamReader(
                 SettingsTest.class.getResourceAsStream("/config.yml"), StandardCharsets.UTF_8));
         Settings.Result r = Settings.read(c);
         assertTrue(r.problems().isEmpty(), r.problems().toString());
-        assertTrue(r.settings().requireMayor());
+        assertTrue(r.settings().requirePosse());
         assertEquals(5, r.settings().posseSize());
         assertEquals(0, r.settings().evenLevel());
         assertEquals("mobshowdown_arena", r.settings().arenaWorld());
@@ -31,17 +31,25 @@ class SettingsTest {
     @Test
     void anEmptyConfigUsesSafeDefaults() throws Exception {
         Settings s = read("").settings();
-        assertTrue(s.requireMayor(), "fail closed without Mayor");
+        assertTrue(s.requirePosse(), "fail closed without Posse");
         assertEquals(5, s.posseSize());
     }
 
     @Test
+    void theOldMayorKeyIsNotReadSoChallengesStayOffWithoutPosse() throws Exception {
+        // D196: an old config with require-mayor: false gets the default, true, and so cannot open challenges to everyone.
+        Settings s = read("require-mayor: false\n").settings();
+        assertTrue(s.requirePosse());
+        assertFalse(read("require-posse: false\n").settings().requirePosse(), "the new key does work");
+    }
+
+    @Test
     void outOfRangeValuesFallBackAndAreReported() throws Exception {
-        Settings.Result r = read("posse-size: 9\neven-level: 101\nanswer-seconds: 1\nrequire-mayor: maybe\narena-world: \"../world\"\n");
+        Settings.Result r = read("posse-size: 9\neven-level: 101\nanswer-seconds: 1\nrequire-posse: maybe\narena-world: \"../world\"\n");
         assertEquals(5, r.settings().posseSize());
         assertEquals(0, r.settings().evenLevel());
         assertEquals(30, r.settings().answerSeconds());
-        assertTrue(r.settings().requireMayor());
+        assertTrue(r.settings().requirePosse());
         assertEquals("mobshowdown_arena", r.settings().arenaWorld());
         assertEquals(5, r.problems().size(), r.problems().toString());
     }

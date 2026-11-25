@@ -5,7 +5,7 @@ import java.util.List;
 import org.bukkit.configuration.ConfigurationSection;
 
 /** config.yml, checked. A value out of range falls back to its default and is reported. */
-public record Settings(boolean requireMayor, int posseSize, int evenLevel, int answerSeconds, int pickSeconds,
+public record Settings(boolean requirePosse, int posseSize, int evenLevel, int answerSeconds, int pickSeconds,
                        int countdownSeconds, int rainCheckSeconds, String arenaWorld,
                        String introSound, String battleSound, String winSound, String loseSound) {
 
@@ -13,14 +13,14 @@ public record Settings(boolean requireMayor, int posseSize, int evenLevel, int a
 
     public static Result read(ConfigurationSection c) {
         List<String> problems = new ArrayList<>();
-        boolean mayor = !(c.get("require-mayor") instanceof Boolean b) || b;
-        if (c.contains("require-mayor") && !(c.get("require-mayor") instanceof Boolean)) problems.add("require-mayor must be true or false; using true.");
+        boolean posse = !(c.get("require-posse") instanceof Boolean b) || b;
+        if (c.contains("require-posse") && !(c.get("require-posse") instanceof Boolean)) problems.add("require-posse must be true or false; using true.");
         String world = c.getString("arena-world", "mobshowdown_arena");
         if (world == null || !world.matches("[a-z0-9_]{1,40}")) {
             problems.add("arena-world must be lowercase letters, digits and _; using mobshowdown_arena.");
             world = "mobshowdown_arena";
         }
-        return new Result(new Settings(mayor,
+        return new Result(new Settings(posse,
                 number(c, "posse-size", 5, 1, 5, problems),
                 number(c, "even-level", 0, 0, 100, problems),
                 number(c, "answer-seconds", 30, 5, 120, problems),

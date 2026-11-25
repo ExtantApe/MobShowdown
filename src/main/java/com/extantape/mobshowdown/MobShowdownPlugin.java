@@ -42,16 +42,16 @@ public final class MobShowdownPlugin extends JavaPlugin {
             return;
         }
         BiPredicate<Player, Player> reach = null;
-        if (getServer().getPluginManager().isPluginEnabled("Mayor")) {
+        if (getServer().getPluginManager().isPluginEnabled("Posse")) {
             try {
-                reach = com.extantape.mobshowdown.hook.MayorReach.load();
+                reach = com.extantape.mobshowdown.hook.PosseReach.load();
             } catch (RuntimeException | LinkageError e) {
-                getLogger().warning("Couldn't reach Mayor's chat rules: " + e.getMessage());
+                getLogger().warning("Couldn't reach Posse's chat rules: " + e.getMessage());
             }
         }
-        if (reach != null) getLogger().info("Challenges follow Mayor's chat rules.");
-        else if (settings.requireMayor()) getLogger().warning("Mayor isn't here, so challenges are off (require-mayor: true).");
-        else getLogger().info("Mayor isn't here and require-mayor is false, so anyone may challenge anyone.");
+        if (reach != null) getLogger().info("Challenges follow Posse's chat rules.");
+        else if (settings.requirePosse()) getLogger().warning("Posse isn't here, so challenges are off (require-posse: true).");
+        else getLogger().info("Posse isn't here and require-posse is false, so anyone may challenge anyone.");
 
         arena = new Arena(settings.arenaWorld(), getLogger());
         arena.open();
@@ -115,9 +115,9 @@ public final class MobShowdownPlugin extends JavaPlugin {
         read.problems().forEach(p -> say(c, "config.yml: " + p, NamedTextColor.YELLOW));
         Settings next = read.settings();
         if (!next.arenaWorld().equals(matches.settings().arenaWorld())) say(c, "arena-world changes after a restart.", NamedTextColor.YELLOW);
-        matches.settings(new Settings(next.requireMayor(), next.posseSize(), next.evenLevel(), next.answerSeconds(), next.pickSeconds(), next.countdownSeconds(),
+        matches.settings(new Settings(next.requirePosse(), next.posseSize(), next.evenLevel(), next.answerSeconds(), next.pickSeconds(), next.countdownSeconds(),
                 next.rainCheckSeconds(), matches.settings().arenaWorld(), next.introSound(), next.battleSound(), next.winSound(), next.loseSound()));
-        say(c, "MobShowdown config reloaded. require-mayor changes after a restart.", NamedTextColor.GREEN);
+        say(c, "MobShowdown config reloaded. require-posse changes after a restart.", NamedTextColor.GREEN);
         return 1;
     }
 

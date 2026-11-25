@@ -26,12 +26,12 @@ import org.bukkit.inventory.EquipmentSlot;
 
 /**
  * Challenges, with no commands: crouch and right-click another player while one of your critters is out. They get a
- * native dialog and choose; nothing starts without their yes. Only players Mayor lets you talk to, both ways, can be
- * challenged, and without Mayor challenges stay off unless the config says otherwise. Never from chat or proximity.
+ * native dialog and choose; nothing starts without their yes. Only players Posse lets you talk to, both ways, can be
+ * challenged, and without Posse challenges stay off unless the config says otherwise. Never from chat or proximity.
  */
 public final class Challenges implements Listener {
     private final Matches matches;
-    /** Mayor's "may A reach B?", or null when Mayor isn't there. */
+    /** Posse's "may A reach B?", or null when Posse isn't there. */
     private final BiPredicate<Player, Player> reach;
     private final Map<UUID, Pending> pending = new HashMap<>();
     private final Map<String, Long> rainChecks = new HashMap<>();
@@ -60,11 +60,11 @@ public final class Challenges implements Listener {
         Player me = e.getPlayer();
         if (target.hasMetadata("NPC")) return;
         boolean out = matches.mobsquad().hasCritterOut(me);
-        boolean mayorReady = reach != null || !matches.settings().requireMayor();
-        boolean both = mayorReady && (reach == null || reach.test(me, target) && reach.test(target, me));
+        boolean posseReady = reach != null || !matches.settings().requirePosse();
+        boolean both = posseReady && (reach == null || reach.test(me, target) && reach.test(target, me));
         Rules.Ask ask = new Rules.Ask(me.equals(target), me.hasPermission("mobshowdown.challenge"), target.hasPermission("mobshowdown.challenge"), out,
                 matches.mobsquad().enabledIn(me.getWorld()) && me.getWorld().equals(target.getWorld()) && !matches.arena().is(me.getWorld()),
-                mayorReady, both, matches.busy(me) || matches.busy(target) || pendingFor(me) || pendingFor(target),
+                posseReady, both, matches.busy(me) || matches.busy(target) || pendingFor(me) || pendingFor(target),
                 !matches.fighters(target).isEmpty(), !matches.fighters(me).isEmpty(), coolingDown(me, target));
         if (!Rules.isAttempt(ask)) return;
         e.setCancelled(true);

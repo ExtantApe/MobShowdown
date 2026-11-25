@@ -1,9 +1,14 @@
 # Test audit
 
+## 2026-11-25 (0.2.0, Posse rename)
+- Promises: challenges stay off without Posse (`require-posse` true by default); the old `require-mayor` key is not read; reach stays Posse's chat reach.
+- Covered: `SettingsTest` (default true, the new key works, the old key is ignored and still gives true), `RulesTest` (refusal without Posse, same answer for every refusal), and the bot suite's Posse section with the real Posse 0.11.0 jar (46/46 on Paper 26.1.2).
+- Gaps skipped (and why): a bot run with no Posse jar at all. The refusal is the same code path as `require-posse` true with no reach service, which `RulesTest` covers; the hook only loads when the plugin `Posse` is enabled.
+
 ## 2026-11-23 (0.1.2, after the no-answer cooldown fix)
-- Promises: a challenge left unanswered or closed with Escape starts the same per-pair cooldown as a rain check (D270); reach stays Mayor's chat reach.
-- Covered: the no-answer cooldown by the bot suite's "no answer counts as a no" section (the challenge times out, then the same challenge is refused with the new wording); rain check, Mayor reach and fail-closed cases unchanged (RulesTest, bot suite).
-- Gaps added: the no-answer section above. The suite now runs against MobSquad 0.9.0 and Mayor 0.7.0, the versions on the live server.
+- Promises: a challenge left unanswered or closed with Escape starts the same per-pair cooldown as a rain check (D270); reach stays Posse's chat reach.
+- Covered: the no-answer cooldown by the bot suite's "no answer counts as a no" section (the challenge times out, then the same challenge is refused with the new wording); rain check, Posse reach and fail-closed cases unchanged (RulesTest, bot suite).
+- Gaps added: the no-answer section above. The suite now runs against MobSquad 0.9.0 and the earlier Posse 0.7.0, the version on the live server.
 - Gaps skipped (and why): Escape itself, because bots can't open or close a dialog; Escape leaves the challenge pending until it times out, so the timeout case covers it. A real-client look at the dialog stays on the tester plan.
 
 ## 2026-11-16 (0.1.0, first audit)
@@ -11,7 +16,7 @@
 What the plugin promises, from the README, the decisions and the brief, and what proves each one.
 
 **Covered**
-- Challenges need a critter out, aren't sent to yourself, follow Mayor both ways, and fail closed without Mayor: `RulesTest` (every refusal, the same answer whatever the reason) and the bot suite (no critter out, a Mayor circle-only world).
+- Challenges need a critter out, aren't sent to yourself, follow Posse both ways, and fail closed without Posse: `RulesTest` (every refusal, the same answer whatever the reason) and the bot suite (no critter out, a Posse circle-only world).
 - Nothing starts without the target's yes; a rain check ends it and starts the cooldown; one challenge at a time: bot suite.
 - Nothing is said in chat: bot suite.
 - Both reach the arena with their own critters sent home first, in adventure mode: bot suite.
@@ -21,7 +26,7 @@ What the plugin promises, from the README, the decisions and the brief, and what
 - Nobody teleports into the arena: bot suite.
 - Quitting mid-match forfeits and the other goes home; the one who quit goes home on joining: bot suite.
 - A crash mid-match: both go home on joining, game mode back, nobody hurt on the way: bot suite.
-- Config: safe defaults (require-mayor true), out-of-range values fall back and are reported, vanilla sounds refused, even-level: `SettingsTest`.
+- Config: safe defaults (require-posse true), out-of-range values fall back and are reported, vanilla sounds refused, even-level: `SettingsTest`.
 - Design choice is the same whoever challenges and rotates every three days: `RulesTest`.
 
 **Gaps added in this pass**

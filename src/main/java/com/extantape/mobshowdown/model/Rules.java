@@ -14,7 +14,7 @@ public final class Rules {
 
     /** What a challenger needs to know, as facts; {@link #refusal} turns them into the one reason that applies. */
     public record Ask(boolean selfTarget, boolean challengerMayChallenge, boolean targetMayBeChallenged, boolean critterOut,
-                      boolean mobsquadOnHere, boolean mayorReady, boolean reachBothWays, boolean eitherBusy,
+                      boolean mobsquadOnHere, boolean posseReady, boolean reachBothWays, boolean eitherBusy,
                       boolean targetHasFighters, boolean challengerHasFighters, boolean coolingDown) {}
 
     /**
@@ -25,7 +25,7 @@ public final class Rules {
         if (!isAttempt(a)) return "";
         if (!a.challengerMayChallenge()) return "You can't challenge anyone here.";
         if (!a.mobsquadOnHere()) return "Showdowns aren't on in this world.";
-        if (!a.mayorReady()) return "Showdowns are off on this server right now.";
+        if (!a.posseReady()) return "Showdowns are off on this server right now.";
         if (!a.reachBothWays() || !a.targetMayBeChallenged()) return "You can't challenge that player.";
         if (a.eitherBusy()) return "One of you is busy right now. Try again in a bit.";
         if (a.coolingDown()) return "They're not up for a showdown right now. Try again in a minute.";
