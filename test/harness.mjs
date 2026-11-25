@@ -11,7 +11,7 @@ export const PORT = Number(process.env.MSD_TEST_PORT ?? 25633)
 export const WORK = process.env.MSD_TEST_WORK
 export const JARS = process.env.MSD_TEST_JARS
 export const JAVA = process.env.MSD_TEST_JAVA ?? 'java'
-if (!WORK || !JARS) throw new Error('Set MSD_TEST_WORK (an empty temp folder) and MSD_TEST_JARS (Paper, ViaVersion, ViaBackwards, MobSquad and Mayor jars)')
+if (!WORK || !JARS) throw new Error('Set MSD_TEST_WORK (an empty temp folder) and MSD_TEST_JARS (Paper, ViaVersion, ViaBackwards, MobSquad and Posse jars)')
 
 const ROOT = new URL('../', import.meta.url).pathname
 const LIBS = path.join(ROOT, 'build/libs')

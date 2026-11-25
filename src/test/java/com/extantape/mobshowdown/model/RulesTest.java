@@ -31,19 +31,19 @@ class RulesTest {
 
     @Test
     void everyMissingConditionIsANo() {
-        // challenger may challenge, target may be challenged, MobSquad on, Mayor ready, reach both ways
+        // challenger may challenge, target may be challenged, MobSquad on, Posse ready, reach both ways
         for (int field : new int[]{1, 2, 4, 5, 6, 8, 9}) assertNotNull(Rules.refusal(with(field, false)), "field " + field);
         // either busy, cooling down
         for (int field : new int[]{7, 10}) assertNotNull(Rules.refusal(with(field, true)), "field " + field);
     }
 
     @Test
-    void withoutMayorChallengesStayOffAndSaySo() {
+    void withoutPosseChallengesStayOffAndSaySo() {
         assertEquals("Showdowns are off on this server right now.", Rules.refusal(with(5, false)));
     }
 
     @Test
-    void someoneMayorKeepsApartGetsTheSameAnswerAsAnyRefusalAboutThem() {
+    void someonePosseKeepsApartGetsTheSameAnswerAsAnyRefusalAboutThem() {
         // The message never says why, so a refusal doesn't reveal another player's chat settings.
         assertEquals(Rules.refusal(with(6, false)), Rules.refusal(with(2, false)));
     }

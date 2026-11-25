@@ -1,11 +1,11 @@
-package com.extantape.mayor.api;
+package com.extantape.posse.api;
 
 import org.bukkit.entity.Player;
 
 /**
- * Mayor' answer to "may A reach B?", for other plugins. Get it from Bukkit's services manager:
+ * Posse's answer to "may A reach B?", for other plugins. Get it from Bukkit's services manager:
  * {@code Bukkit.getServicesManager().load(ReachService.class)}. Safe to call from any thread.
- * Every answer follows the same rules as chat, including circles, circle-only worlds and mayor.bypass.
+ * Every answer follows the same rules as chat, including circles, circle-only worlds and posse.bypass.
  */
 public interface ReachService {
     /** Whether anything {@code from} says or sends can reach {@code to}. Always true for the same player. */

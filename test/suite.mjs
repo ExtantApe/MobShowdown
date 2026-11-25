@@ -1,4 +1,4 @@
-// MobShowdown's bot tests, on one throwaway Paper server with MobSquad and Mayor. Everything is made up: the world,
+// MobShowdown's bot tests, on one throwaway Paper server with MobSquad and Posse. Everything is made up: the world,
 // the players and their critters. Bots can't click a dialog, so the console answers challenges for them
 // (/mobshowdown answer, console only). Run: node test/suite.mjs   (see README "Tests" for the environment)
 import { readFileSync, existsSync, readdirSync, writeFileSync } from 'node:fs'
@@ -8,8 +8,9 @@ import { JARS, WORK, freshServer, Server, bot, quit, inv, sleep, until, check, s
 
 const PAPER = process.env.MSD_TEST_PAPER ?? 'paper-26.1.2.jar'
 const physics = !/26\.3/.test(PAPER) // 26.3 behind ViaVersion kicks bots that move; there they stand where /tp puts them
-const sibling = (repo, re) => { const d = path.join(process.env.HOME, 'Code/ExtantApe', repo, 'build/libs'); const f = readdirSync(d).filter(n => re.test(n)).sort(); if (!f.length) throw new Error('no ' + repo + ' jar in ' + d); return path.join(d, f.at(-1)) }
-const plugins = [jar('ViaVersion-5.12.2.jar'), jar('ViaBackwards-5.12.2.jar'), sibling('MobSquad', /^MobSquad-0\.9\.\d+\.jar$/), sibling('Mayor', /^Mayor-[\d.]+\.jar$/)]
+// MSD_TEST_<REPO>_JAR (MSD_TEST_POSSE_JAR, MSD_TEST_MOBSQUAD_JAR) names a jar to use instead of the repo's build/libs.
+const sibling = (repo, re) => { const o = process.env['MSD_TEST_' + repo.toUpperCase() + '_JAR']; if (o) return o; const d = path.join(process.env.HOME, 'Code/ExtantApe', repo, 'build/libs'); const f = readdirSync(d).filter(n => re.test(n)).sort(); if (!f.length) throw new Error('no ' + repo + ' jar in ' + d); return path.join(d, f.at(-1)) }
+const plugins = [jar('ViaVersion-5.12.2.jar'), jar('ViaBackwards-5.12.2.jar'), sibling('MobSquad', /^MobSquad-0\.9\.\d+\.jar$/), sibling('Posse', /^Posse-[\d.]+\.jar$/)]
 // MSD_TEST_EXTRA: more plugin jars, comma-separated, such as Multiverse-Core and Multiverse-Inventories, to check that
 // a match still returns inventories unchanged when another plugin swaps them between worlds.
 for (const extra of (process.env.MSD_TEST_EXTRA ?? '').split(',').filter(Boolean)) plugins.push(extra)
@@ -38,7 +39,7 @@ const matchesNow = async () => +((await status()).match(/Matches: (\d+)/)?.[1] ?
 try {
   await s.start()
   check('MobShowdown starts and finds MobSquad', s.all.some(l => /Arena world mobshowdown_arena is ready/.test(l)), s.all.filter(l => /MobShowdown/.test(l)).slice(-5).join(' | '))
-  check('challenges follow Mayor', s.all.some(l => /Challenges follow Mayor's chat rules/.test(l)))
+  check('challenges follow Posse', s.all.some(l => /Challenges follow Posse's chat rules/.test(l)))
   const sam = await bot('Sam', { physics }), pat = await bot('Pat', { physics })
   await s.ask('op Sam', 300)
   for (const [who, c, lvl] of [['Sam', 'fox', 20], ['Sam', 'chicken', 5], ['Sam', 'allay', 30], ['Pat', 'skeleton', 15], ['Pat', 'bee', 8]]) {
@@ -148,25 +149,25 @@ try {
   check('nobody died on the way back', !s.log.some(l => /(Sam|Pat) (fell|died|was )/.test(l)), s.log.filter(l => /(Sam|Pat) (fell|died|was )/.test(l)).join(' | '))
   check('and their game mode is back', (await s.ask('execute as Sam if entity @s[gamemode=survival]', 300)).join(' ').includes('passed'))
 
-  section('Mayor decides who can be challenged')
+  section('Posse decides who can be challenged')
   // kill -9 may have lost the vault block the world hadn't saved yet; put it back (MobSquad keeps the Bunkhouse mark)
   await s.ask(`setblock ${vault.x} ${vault.y} ${vault.z} minecraft:vault`, 300)
   await place(sam3, 'Sam', X, Z, 0, 20); sam3.chat('/mobsquad bunkhouse add'); await sleep(800)
-  const mayorCfg = path.join(dir, 'plugins/Mayor/config.yml')
-  writeFileSync(mayorCfg, readFileSync(mayorCfg, 'utf8').replace('circles: []', 'circles: [family]').replace('circle-only-worlds: []', 'circle-only-worlds: [testworld]'))
-  await s.ask('mayor reload', 800)
+  const posseCfg = path.join(dir, 'plugins/Posse/config.yml')
+  writeFileSync(posseCfg, readFileSync(posseCfg, 'utf8').replace('circles: []', 'circles: [family]').replace('circle-only-worlds: []', 'circle-only-worlds: [testworld]'))
+  await s.ask('posse reload', 800)
   await place(sam3, 'Sam', X, Z, -90); await place(pat3, 'Pat', X + 2, Z, 90)
   check('Sam has a fox out again', await sendOut(sam3, 'Sam', 'fox'))
   await place(sam3, 'Sam', X, Z, -90)
   await crouchClick(sam3, 'Pat')
-  check('a player Mayor keeps you from talking to can\'t be challenged', await waiting() === 0, await status())
+  check('a player Posse keeps you from talking to can\'t be challenged', await waiting() === 0, await status())
 
   section('no answer counts as a no')
-  writeFileSync(mayorCfg, readFileSync(mayorCfg, 'utf8').replace('circles: [family]', 'circles: []').replace('circle-only-worlds: [testworld]', 'circle-only-worlds: []'))
-  await s.ask('mayor reload', 800)
+  writeFileSync(posseCfg, readFileSync(posseCfg, 'utf8').replace('circles: [family]', 'circles: []').replace('circle-only-worlds: [testworld]', 'circle-only-worlds: []'))
+  await s.ask('posse reload', 800)
   await place(sam3, 'Sam', X, Z, -90); await place(pat3, 'Pat', X + 2, Z, 90)
   await crouchClick(sam3, 'Pat')
-  check('with Mayor back to open, the challenge goes out', await waiting() === 1, await status())
+  check('with Posse back to open, the challenge goes out', await waiting() === 1, await status())
   check('left unanswered, it ends when time runs out', await until(async () => await waiting() === 0, 25000, 1000), await status())
   await place(sam3, 'Sam', X, Z, -90); await place(pat3, 'Pat', X + 2, Z, 90)
   await crouchClick(sam3, 'Pat'); await sleep(500)

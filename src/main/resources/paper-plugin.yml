@@ -10,8 +10,8 @@ dependencies:
       load: BEFORE
       required: true
       join-classpath: true
-    # Who may challenge whom follows Mayor's chat rules. Without Mayor, challenges stay off unless config says otherwise.
-    Mayor:
+    # Who may challenge whom follows Posse's chat rules. Without Posse, challenges stay off unless config says otherwise.
+    Posse:
       load: BEFORE
       required: false
       join-classpath: true

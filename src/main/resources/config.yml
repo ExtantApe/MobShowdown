@@ -1,9 +1,9 @@
 # MobShowdown: friendly critter battles for MobSquad.
 # To challenge someone, crouch and right-click them while one of your critters is out. They get a dialog and choose.
 
-# Only players Mayor lets you talk to can be challenged, both ways. Without Mayor installed, challenges stay off
+# Only players Posse lets you talk to can be challenged, both ways. Without Posse installed, challenges stay off
 # while this is true (fail closed). Set it to false only on a server where every player may talk to every other.
-require-mayor: true
+require-posse: true
 
 # How many critters each player may pick for a match, 1 to 5.
 posse-size: 5

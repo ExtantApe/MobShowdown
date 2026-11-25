@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.extantape"
-version = "0.1.2"
+version = "0.2.0"
 
 allprojects {
     repositories {
@@ -28,7 +28,7 @@ java {
 dependencies {
     compileOnly(paperApi)
     compileOnly(project(":mobsquad-api-stub"))
-    compileOnly(project(":mayor-api-stub"))
+    compileOnly(project(":posse-api-stub"))
 
     testImplementation(paperApi)
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
