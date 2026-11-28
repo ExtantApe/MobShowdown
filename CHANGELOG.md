@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- **LevelledMobs leaves fighters alone.** LevelledMobs 4 levels every mob by default, so a stand-in in the ring got LevelledMobs' extra health, damage and speed and a second, different level in its nametag beside the match's own `Lv` label. Each fighter is now marked with LevelledMobs' own opt-out key, `levelledmobs:nolevel`, before it enters the world. Nothing changes without LevelledMobs, and no LevelledMobs setting is needed. Fighters are never saved with the world, so there are no old levelled ones to fix.
+- Tested: unit tests (`./gradlew clean build`, including the key's exact name). The bot suite gains a check when `MSD_TEST_LM` names a LevelledMobs jar: during a real match, a fighter carries the key and has no LevelledMobs level. The full suite passed 48 of 48 on throwaway Paper 26.1.2 with LevelledMobs 4.5.3.2, MobSquad 0.13.1 and Posse 0.11.2. Not tested: 26.2 and 26.3 with this change, and a real game client.
+
 ## 0.2.0
 
 Works with Posse 0.11.0 (formerly Mayor); the Mayor name is no longer recognized (D196, D292).
