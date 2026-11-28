@@ -4,7 +4,7 @@ Friendly critter battles for MobSquad on Paper: a challenge both players accept,
 
 Gotta coax em all... Pokemob!
 
-**Status:** early, private, version 0.2.1, for Posse 0.11.0. 0.2.1 keeps LevelledMobs off match fighters; the suite passed 48 of 48 on Paper 26.1.2 with LevelledMobs 4.5.3.2 and MobSquad 0.13.1 (26.2 and 26.3 not rerun). The config key `require-mayor` is now `require-posse`, and the old key isn't read. The bot suite passed 46 of 46 on Paper 26.1.2 with MobSquad 0.9.0 and Posse 0.11.0 on 2026-11-25. Before that, 16 unit tests cover the rules, picks, design choice, match sides and config. A bot suite passes 46 of 46 checks on a throwaway Paper 26.1.2 server with MobSquad 0.9.0 and an earlier Posse build, 0.7.0 (0.1.2, 2026-11-23), and a separate bot run with kids' and adults' chat circles passed 22 of 22. It covers challenges and refusals, a full match through to a winner, getting home with the same items and game mode, quitting mid-match, and a crash with players in the arena. Bots can't click a dialog or crouch where the server sees it, so the console answers for them and a test-only tag stands in for crouching. Nobody has played a match in a real game client yet, so the dialog, the standoff and how a fight looks are untested, and so is Paper 26.2 and 26.3 with real players.
+**Status:** early, version 0.2.1, for Posse 0.11.0. 0.2.1 keeps LevelledMobs off match fighters; the suite passed 48 of 48 on Paper 26.1.2 with LevelledMobs 4.5.3.2 and MobSquad 0.13.1 (26.2 and 26.3 not rerun). The config key `require-mayor` is now `require-posse`, and the old key isn't read. The bot suite passed 46 of 46 on Paper 26.1.2 with MobSquad 0.9.0 and Posse 0.11.0 on 2026-11-25. Before that, 16 unit tests cover the rules, picks, design choice, match sides and config. A bot suite passes 46 of 46 checks on a throwaway Paper 26.1.2 server with MobSquad 0.9.0 and an earlier Posse build, 0.7.0 (0.1.2, 2026-11-23), and a separate bot run with kids' and adults' chat circles passed 22 of 22. It covers challenges and refusals, a full match through to a winner, getting home with the same items and game mode, quitting mid-match, and a crash with players in the arena. Bots can't click a dialog or crouch where the server sees it, so the console answers for them and a test-only tag stands in for crouching. Nobody has played a match in a real game client yet, so the dialog, the standoff and how a fight looks are untested, and so is Paper 26.2 and 26.3 with real players.
 
 ## What it does
 
@@ -58,4 +58,4 @@ MobShowdown isn't affiliated with or endorsed by the makers of any creature-coll
 
 ## License
 
-Not decided yet. Private repos carry no license.
+MIT. Copyright (c) 2026 EXTANT APE.
