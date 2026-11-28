@@ -14,6 +14,10 @@ const plugins = [jar('ViaVersion-5.12.2.jar'), jar('ViaBackwards-5.12.2.jar'), s
 // MSD_TEST_EXTRA: more plugin jars, comma-separated, such as Multiverse-Core and Multiverse-Inventories, to check that
 // a match still returns inventories unchanged when another plugin swaps them between worlds.
 for (const extra of (process.env.MSD_TEST_EXTRA ?? '').split(',').filter(Boolean)) plugins.push(extra)
+// MSD_TEST_LM=<LevelledMobs jar> adds LevelledMobs with its default rules, which level every mob, and checks the fighters
+// are left alone (no level, so no extra health or second nametag).
+const LM = process.env.MSD_TEST_LM
+if (LM) plugins.push(LM)
 
 // easy, not peaceful: peaceful removes hostile mobs, and the skeleton is a critter here (no monsters spawn either way)
 const dir = freshServer('showdown', { paper: jar(PAPER), plugins, props: { difficulty: 'easy' } })
@@ -102,6 +106,13 @@ try {
   check('the standoff starts once picks are in (time ran out, so the strongest were picked)', await until(async () => /standoff|fighting/.test(await status()), 15000), await status())
   check('the fight starts after the countdown', await until(async () => /fighting/.test(await status()), 10000), await status())
   check('stand-ins are in the ring', (await s.ask('execute in minecraft:mobshowdown_arena if entity @e[type=!player,distance=0..]', 400)).join(' ').includes('passed'))
+  if (LM) {
+    const fighter = 'execute in minecraft:mobshowdown_arena run data get entity @e[type=!player,limit=1,sort=random,distance=0..] BukkitValues'
+    await sleep(7000) // longer than LevelledMobs' 6-second recheck, so a late levelling would show
+    const pdc = (await s.ask(fighter, 400)).join(' ')
+    check('LevelledMobs: a fighter carries the opt-out key', pdc.includes('levelledmobs:nolevel'), pdc)
+    check('LevelledMobs: and was given no level', pdc.includes('mobshowdown:fighter') && !pdc.includes('levelledmobs:level'), pdc)
+  }
   check('the match ends', await until(async () => await matchesNow() === 0, 240000, 1000), await status())
   check('with a winner, after real hits (no stand-in vanished)', !s.log.some(l => /kept vanishing/.test(l)) && s.log.some(l => /Showdown in room \d+: (Sam|Pat) won against (Sam|Pat)/.test(l)),
     s.log.filter(l => /Showdown/.test(l)).join(' | '))

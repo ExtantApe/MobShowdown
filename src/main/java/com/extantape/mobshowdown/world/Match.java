@@ -255,6 +255,7 @@ public final class Match {
         Location at = matches.arena().squad(slot, s);
         Entity e = at.getWorld().spawn(at, type.getEntityClass(), x -> {
             x.getPersistentDataContainer().set(matches.fighterKey(), PersistentDataType.STRING, id.toString());
+            com.extantape.mobshowdown.hook.LevelledMobsOptOut.mark(x); // before the spawn event, so LevelledMobs never levels it
             x.setPersistent(false);
             x.setSilent(false);
             if (x instanceof Mob mob) {
