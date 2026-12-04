@@ -1,18 +1,18 @@
-# MobShowdown: friendly critter battles for MobSquad.
-# To challenge someone, crouch and right-click them while one of your critters is out. They get a dialog and choose.
+# MobbitMoshpit: friendly Mobbit battles for Mobbits.
+# To challenge someone, crouch and right-click them while one of your Mobbits is out. They get a dialog and choose.
 
 # Only players Posse lets you talk to can be challenged, both ways. Without Posse installed, challenges stay off
 # while this is true (fail closed). Set it to false only on a server where every player may talk to every other.
 require-posse: true
 
-# How many critters each player may pick for a match, 1 to 5.
+# How many Mobbits each player may pick for a match, 1 to 5.
 posse-size: 5
 
-# 0 lets each critter fight at its own level. A level from 1 to 100 puts every critter at that level for the match,
-# so fresh critters fight on equal terms. Nothing a critter does in a match changes its real level.
+# 0 lets each Mobbit fight at its own level. A level from 1 to 100 puts every Mobbit at that level for the match,
+# so fresh Mobbits fight on equal terms. Nothing a Mobbit does in a match changes its real level.
 even-level: 0
 
-# Seconds a player has to answer a challenge, and to pick their critters in the room before the best ones are picked.
+# Seconds a player has to answer a challenge, and to pick their Mobbits in the room before the best ones are picked.
 answer-seconds: 30
 pick-seconds: 30
 
@@ -22,8 +22,8 @@ countdown-seconds: 3
 # Seconds before the same player can challenge the same person again after a rain check.
 rain-check-cooldown-seconds: 60
 
-# The hidden arena world. Players can't walk or teleport in; MobShowdown brings them and sends them back.
-arena-world: mobshowdown_arena
+# The hidden arena world. Players can't walk or teleport in; MobbitMoshpit brings them and sends them back.
+arena-world: mobbitmoshpit_arena
 
 # Sounds from the server's resource pack, played only to the two players. Leave one empty for silence.
 # Nothing here ever replaces a vanilla sound.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- **MobShowdown is now MobbitMoshpit (D461, D463), for Mobbits 0.14.0.** The plugin, jar (`MobbitMoshpit-0.3.0.jar`), data folder (`plugins/MobbitMoshpit`), command (`/mobbitmoshpit`), permissions (`mobbitmoshpit.challenge`, `mobbitmoshpit.admin`), arena world (`mobbitmoshpit_arena`), room design namespace (`mobbitmoshpit:<name>`), test crouch flag and Java package (`com.extantape.mobbitmoshpit`) take the new name, with no alias (D194). It depends on `Mobbits` and calls Mobbits API version 3 (`MobbitsApi`), so it needs Mobbits 0.14.0 and the two jars swap together.
+- **Players read Mobbit,** as in Mobbits (D456, D457): chat, the dialog, config comments and the README say Mobbit and Wayhaven. A match is a moshpit now (Moshpit! on the title, the dialog and refusals), at the owner's pick on 2026-12-04.
+- **The plugin description is plain.** The tagline borrowed from a creature-collecting game is gone from `paper-plugin.yml` and the README.
+- **Upgrading from 0.2.x:** with the server stopped and a backup taken, rename `plugins/MobShowdown` to `plugins/MobbitMoshpit`, the world folder `mobshowdown_arena` to `mobbitmoshpit_arena` (and `arena-world` in its config), `<main world>/generated/mobshowdown` to `<main world>/generated/mobbitmoshpit`, and the permissions `mobshowdown.challenge` and `mobshowdown.admin` to `mobbitmoshpit.challenge` and `mobbitmoshpit.admin`. The full checklist is in the README.
+- The bot suite's environment variables are `MMP_TEST_...` now.
+- Tested: 20 unit tests; the bot suite with Mobbits 0.14.0 and Posse 0.12.0 on Paper 26.1.2 and 26.2 (46 of 46 each). On 26.3 the suite now stops after its setup checks (4 of 4), since bots can't use the Wayhaven there. Not tested: moving a real arena world and saved designs to the new names, and anything in a real game client.
+
 ## 0.2.1
 
 - **LevelledMobs leaves fighters alone.** LevelledMobs 4 levels every mob by default, so a stand-in in the ring got LevelledMobs' extra health, damage and speed and a second, different level in its nametag beside the match's own `Lv` label. Each fighter is now marked with LevelledMobs' own opt-out key, `levelledmobs:nolevel`, before it enters the world. Nothing changes without LevelledMobs, and no LevelledMobs setting is needed. Fighters are never saved with the world, so there are no old levelled ones to fix.

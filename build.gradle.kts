@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.extantape"
-version = "0.2.1"
+version = "0.3.0"
 
 allprojects {
     repositories {
@@ -27,7 +27,7 @@ java {
 
 dependencies {
     compileOnly(paperApi)
-    compileOnly(project(":mobsquad-api-stub"))
+    compileOnly(project(":mobbits-api-stub"))
     compileOnly(project(":posse-api-stub"))
 
     testImplementation(paperApi)
@@ -53,5 +53,5 @@ tasks.test {
 }
 
 tasks.jar {
-    archiveBaseName.set("MobShowdown")
+    archiveBaseName.set("MobbitMoshpit")
 }
