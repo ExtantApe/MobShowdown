@@ -96,7 +96,7 @@ public final class Challenges implements Listener {
         pending.put(target.getUniqueId(), new Pending(me.getUniqueId(), target.getUniqueId(), task));
         ClickCallback.Options once = ClickCallback.Options.builder().uses(1).lifetime(Duration.ofSeconds(seconds)).build();
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(Component.text("Showdown!"))
+                .base(DialogBase.builder(Component.text("Moshpit!"))
                         .body(List.of(DialogBody.plainMessage(Component.text(me.getName() + " wants to throw down! Are you ready to tussle, cowboy?"))))
                         .canCloseWithEscape(true)
                         .build())
@@ -118,7 +118,7 @@ public final class Challenges implements Listener {
         if (target == null || me == null) return true;
         String said = yes ? "Hold my bread!" : "Rain check.";
         Dialog popup = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(Component.text("Showdown"))
+                .base(DialogBase.builder(Component.text("Moshpit"))
                         .body(List.of(DialogBody.plainMessage(Component.text(target.getName() + " says... " + said))))
                         .canCloseWithEscape(true).build())
                 .type(DialogType.notice()));

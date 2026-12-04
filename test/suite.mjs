@@ -20,7 +20,7 @@ const LM = process.env.MMP_TEST_LM
 if (LM) plugins.push(LM)
 
 // easy, not peaceful: peaceful removes hostile mobs, and the skeleton is a mobbit here (no monsters spawn either way)
-const dir = freshServer('showdown', { paper: jar(PAPER), plugins, props: { difficulty: 'easy' } })
+const dir = freshServer('moshpit', { paper: jar(PAPER), plugins, props: { difficulty: 'easy' } })
 const cfgDir = path.join(dir, 'plugins/MobbitMoshpit')
 const { mkdirSync } = await import('node:fs'); mkdirSync(cfgDir, { recursive: true })
 writeFileSync(path.join(cfgDir, 'config.yml'), readFileSync(new URL('../src/main/resources/config.yml', import.meta.url), 'utf8')
@@ -124,8 +124,8 @@ try {
     check('LevelledMobs: and was given no level', pdc.includes('mobbitmoshpit:fighter') && !pdc.includes('levelledmobs:level'), pdc)
   }
   check('the match ends', await until(async () => await matchesNow() === 0, 240000, 1000), await status())
-  check('with a winner, after real hits (no stand-in vanished)', !s.log.some(l => /kept vanishing/.test(l)) && s.log.some(l => /Showdown in room \d+: (Sam|Pat) won against (Sam|Pat)/.test(l)),
-    s.log.filter(l => /Showdown/.test(l)).join(' | '))
+  check('with a winner, after real hits (no stand-in vanished)', !s.log.some(l => /kept vanishing/.test(l)) && s.log.some(l => /Moshpit in room \d+: (Sam|Pat) won against (Sam|Pat)/.test(l)),
+    s.log.filter(l => /Moshpit/.test(l)).join(' | '))
   check('both are home', await until(async () => !(await inArena('Sam')) && !(await inArena('Pat')), 10000))
   await sleep(1500)
   check('Sam is back on the same block', at(sam).distanceTo(samFrom) < 1.2, `${at(sam)} vs ${samFrom}`)

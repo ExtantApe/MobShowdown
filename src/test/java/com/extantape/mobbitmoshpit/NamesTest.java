@@ -13,10 +13,11 @@ import org.junit.jupiter.api.Test;
 
 /**
  * D461 and D463 (2026-12-04): MobShowdown is MobbitMoshpit and MobSquad is Mobbits, and the naming rule (D194) leaves no
- * old name behind in a command, permission, folder, class or player line.
+ * old name behind in a command, permission, folder, class or player line. The owner also had a match called a moshpit
+ * in player text, so showdown is gone too.
  */
 class NamesTest {
-    private static final Pattern OLD = Pattern.compile("(?i)mob ?squad|mob ?showdown|critter|bunkhouse|pokemob");
+    private static final Pattern OLD = Pattern.compile("(?i)mob ?squad|mob ?moshpit|critter|bunkhouse|pokemob");
 
     @Test
     void noCodeOrResourceKeepsAnOldName() throws Exception {

@@ -2,7 +2,7 @@ name: MobbitMoshpit
 version: '${version}'
 main: com.extantape.mobbitmoshpit.MobbitMoshpitPlugin
 api-version: '26.1'
-description: "Friendly Mobbit battles for Mobbits: a challenge both players accept, a standoff, then posses take turns in a private arena room. Players never take damage, and nothing is wagered or lost."
+description: "Friendly Mobbit battles for Paper, an add-on for Mobbits: a challenge both players accept, a standoff, then posses take turns in a private arena room. Players never take damage, and nothing is wagered or lost."
 website: https://github.com/ExtantApe/MobbitMoshpit
 dependencies:
   server:

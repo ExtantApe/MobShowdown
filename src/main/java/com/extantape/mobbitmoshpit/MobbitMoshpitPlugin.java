@@ -128,9 +128,9 @@ public final class MobbitMoshpitPlugin extends JavaPlugin {
     private int end(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         Player p = onePlayer(c);
         Match m = matches.of(p);
-        if (m == null) { say(c, p.getName() + " isn't in a showdown.", NamedTextColor.GRAY); return 0; }
+        if (m == null) { say(c, p.getName() + " isn't in a moshpit.", NamedTextColor.GRAY); return 0; }
         matches.endNow(m);
-        say(c, "Ended the showdown; both players are home.", NamedTextColor.GREEN);
+        say(c, "Ended the moshpit; both players are home.", NamedTextColor.GREEN);
         return 1;
     }
 

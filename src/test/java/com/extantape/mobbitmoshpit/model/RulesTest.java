@@ -39,7 +39,7 @@ class RulesTest {
 
     @Test
     void withoutPosseChallengesStayOffAndSaySo() {
-        assertEquals("Showdowns are off on this server right now.", Rules.refusal(with(5, false)));
+        assertEquals("Moshpits are off on this server right now.", Rules.refusal(with(5, false)));
     }
 
     @Test

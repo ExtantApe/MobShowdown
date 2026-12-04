@@ -52,7 +52,7 @@ public final class Guard implements Listener {
         boolean into = matches.arena().is(e.getTo().getWorld()), from = matches.arena().is(e.getFrom().getWorld());
         if (into && !from) {
             e.setCancelled(true);
-            e.getPlayer().sendMessage(Component.text("That world is only for showdowns.", NamedTextColor.GRAY));
+            e.getPlayer().sendMessage(Component.text("That world is only for moshpits.", NamedTextColor.GRAY));
         } else if (into && matches.of(e.getPlayer()) == null && !e.getPlayer().hasPermission("mobbitmoshpit.admin")) {
             e.setCancelled(true);
         }
@@ -143,7 +143,7 @@ public final class Guard implements Listener {
         if (matches.origins().has(p.getUniqueId())) {
             org.bukkit.Bukkit.getScheduler().runTaskLater(matches.plugin(), () -> {
                 if (p.isOnline() && matches.of(p) == null && matches.sendHome(p))
-                    p.sendMessage(Component.text("Your last showdown ended while you were away, so you're back where you started.", NamedTextColor.GRAY));
+                    p.sendMessage(Component.text("Your last moshpit ended while you were away, so you're back where you started.", NamedTextColor.GRAY));
             }, 10L);
         } else if (inArena(p)) {
             matches.rescue(p); // no origin to go back to: never left standing in the room

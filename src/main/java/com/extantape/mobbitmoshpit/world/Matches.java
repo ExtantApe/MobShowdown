@@ -114,7 +114,7 @@ public final class Matches implements Runnable {
         String design = arena.build(slot, pick < 0 ? null : designs.get(pick));
         if (!origins.save(a) || !origins.save(b)) {
             arena.release(slot);
-            return "Something went wrong getting the room ready, so the showdown didn't start.";
+            return "Something went wrong getting the room ready, so the moshpit didn't start.";
         }
         Match m = new Match(this, a.getUniqueId(), b.getUniqueId(), slot, design);
         all.add(m);
@@ -128,7 +128,7 @@ public final class Matches implements Runnable {
             Bukkit.getScheduler().runTaskLater(plugin, () -> arrive(m, side), 15L);
         }
         m.pickingUntil(System.currentTimeMillis() + settings.pickSeconds() * 1000L + 1000L);
-        plugin.getLogger().info("Showdown: " + a.getName() + " and " + b.getName() + " in room " + slot + (design == null ? " (plain ring)." : " (" + design + ")."));
+        plugin.getLogger().info("Moshpit: " + a.getName() + " and " + b.getName() + " in room " + slot + (design == null ? " (plain ring)." : " (" + design + ")."));
         return null;
     }
 
@@ -180,7 +180,7 @@ public final class Matches implements Runnable {
         }
         p.setGameMode(Bukkit.getDefaultGameMode());
         p.setFallDistance(0);
-        p.sendMessage(Component.text("That showdown room was closed, so you're back at your spawn point.", NamedTextColor.GRAY));
+        p.sendMessage(Component.text("That moshpit room was closed, so you're back at your spawn point.", NamedTextColor.GRAY));
         plugin.getLogger().info(p.getName() + " was in the arena without a match, so they went to their spawn point.");
     }
 
