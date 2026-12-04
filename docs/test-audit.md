@@ -1,5 +1,10 @@
 # Test audit
 
+## 2026-12-04 (0.3.0, the rename to MobbitMoshpit, D461, D463)
+- Promises: no old name in code, resources, paths, commands, permissions or the API stub (D194); the plugin is MobbitMoshpit, requires Mobbits and has exactly the two new permissions; it works with the renamed Mobbits 0.14.0.
+- Covered: unit `NamesTest` (every file and path under `src/main` and `stub`, and the plugin file's name, main class, Mobbits dependency and permissions); the bot suite run against the Mobbits 0.14.0 jar from the same pass, which drives `/mobbits` and the new API end to end.
+- Gaps skipped (and why): moving an existing arena world and saved designs to the new names is file renames done by the admin, checked in the install rehearsal on a server copy rather than here.
+
 ## 2026-11-25 (0.2.0, Posse rename)
 - Promises: challenges stay off without Posse (`require-posse` true by default); the old `require-mayor` key is not read; reach stays Posse's chat reach.
 - Covered: `SettingsTest` (default true, the new key works, the old key is ignored and still gives true), `RulesTest` (refusal without Posse, same answer for every refusal), and the bot suite's Posse section with the real Posse 0.11.0 jar (46/46 on Paper 26.1.2).

@@ -1,12 +1,12 @@
-name: MobShowdown
+name: MobbitMoshpit
 version: '${version}'
-main: com.extantape.mobshowdown.MobShowdownPlugin
+main: com.extantape.mobbitmoshpit.MobbitMoshpitPlugin
 api-version: '26.1'
-description: "Friendly critter battles for MobSquad: a challenge both players accept, a standoff, then posses take turns in a private arena room. Gotta coax em all... Pokemob!"
-website: https://github.com/ExtantApe/MobShowdown
+description: "Friendly Mobbit battles for Mobbits: a challenge both players accept, a standoff, then posses take turns in a private arena room. Players never take damage, and nothing is wagered or lost."
+website: https://github.com/ExtantApe/MobbitMoshpit
 dependencies:
   server:
-    MobSquad:
+    Mobbits:
       load: BEFORE
       required: true
       join-classpath: true
@@ -17,9 +17,9 @@ dependencies:
       join-classpath: true
 # Commands are registered with Brigadier in code, so there is no commands section.
 permissions:
-  mobshowdown.challenge:
+  mobbitmoshpit.challenge:
     description: Challenge another player, and be challenged.
     default: true
-  mobshowdown.admin:
+  mobbitmoshpit.admin:
     description: See matches, end one, and reload the config.
     default: op
