@@ -16,6 +16,22 @@ Friendly Mobbit battles for Paper, an add-on for Mobbits: a challenge both playe
 - **Even levels:** `even-level` puts every Mobbit at one level for the match, so fresh Mobbits fight on equal terms.
 - **Music:** sounds from your own resource pack, played only to the two players: an intro when they arrive, a battle loop, and a win or lose sting. It never replaces a vanilla sound. With none set, it's silent apart from the bell.
 
+## Works with
+
+**Requires**
+
+Mobbits.
+
+**Works with**
+
+None of these are needed for MobbitMoshpit to work.
+
+- **Posse**: decides who may challenge whom. Without it, challenges stay off unless the config says otherwise.
+
+**Required by**
+
+Nothing requires it.
+
 ## Install or build
 
 Needs Paper 26.1 or newer, Java 25, and Mobbits 0.14.0 or newer. Posse is optional but recommended (see `require-posse`).
